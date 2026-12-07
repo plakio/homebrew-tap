@@ -23,7 +23,9 @@ concurrency:
 
 jobs:
   update:
-    runs-on: macos-latest
+    # GitHub's arm64 macOS pool has been cancelling these jobs before
+    # runner acquisition; the Intel image uses separate capacity.
+    runs-on: macos-26-intel
     steps:
       - name: Check out tap
         uses: actions/checkout@v5
