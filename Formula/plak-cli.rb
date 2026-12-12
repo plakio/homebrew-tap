@@ -1,8 +1,8 @@
 class PlakCli < Formula
   desc "Interactive Bash CLI for SSH servers, local domains, and SSH keys"
   homepage "https://github.com/plakio/plak-cli"
-  url "https://github.com/plakio/plak-cli/archive/refs/tags/v0.4.102.tar.gz"
-  sha256 "884099016e743c6a73c2e05d55074dc7cdeb59b539980dc993cd0cff4816a2dc"
+  url "https://github.com/plakio/plak-cli/archive/refs/tags/v0.4.103.tar.gz"
+  sha256 "10ba56850c2349e2cc3be16474e132c975bbdcfffdcd8e37f0ad313435f01a82"
   license "MIT"
 
   depends_on "gum"
@@ -16,7 +16,16 @@ class PlakCli < Formula
     bin.install "plak.sh" => "plak"
   end
 
+  def caveats
+    <<~EOS
+      To install or refresh the global Plak agent skill, run:
+        plak skill install global
+
+      Updating with `plak update` refreshes ~/.agents/skills/plak-cli automatically.
+    EOS
+  end
+
   test do
-    assert_match "plak v0.4.102", shell_output("#{bin}/plak version")
+    assert_match "plak v0.4.103", shell_output("#{bin}/plak version")
   end
 end
