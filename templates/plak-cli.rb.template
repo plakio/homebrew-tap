@@ -16,6 +16,15 @@ class PlakCli < Formula
     bin.install "plak.sh" => "plak"
   end
 
+  def caveats
+    <<~EOS
+      To install or refresh the global Plak agent skill, run:
+        plak skill install global
+
+      Updating with `plak update` refreshes ~/.agents/skills/plak-cli automatically.
+    EOS
+  end
+
   test do
     assert_match "plak v__VERSION__", shell_output("#{bin}/plak version")
   end
