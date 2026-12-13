@@ -19,7 +19,7 @@ class PlakCli < Formula
   def caveats
     <<~EOS
       To install or refresh the global Plak agent skill, run:
-        plak skill install global
+        plak skill install
 
       Updating with `plak update` refreshes ~/.agents/skills/plak-cli automatically.
     EOS
