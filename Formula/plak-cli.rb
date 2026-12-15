@@ -1,8 +1,8 @@
 class PlakCli < Formula
   desc "Interactive Bash CLI for SSH servers, local domains, and SSH keys"
   homepage "https://github.com/plakio/plak-cli"
-  url "https://github.com/plakio/plak-cli/archive/refs/tags/v0.4.105.tar.gz"
-  sha256 "298e6a1bc6cb6ca67b7e2f30bf692bd71a907960f9eb79c4b3dc74aa39ae8526"
+  url "https://github.com/plakio/plak-cli/archive/refs/tags/v0.4.106.tar.gz"
+  sha256 "d1cf9c91fd64ef2522472f887fd7f4d508ea82f373fb60ed9f1e54a5ce8851ce"
   license "MIT"
 
   depends_on "gum"
@@ -26,6 +26,6 @@ class PlakCli < Formula
   end
 
   test do
-    assert_match "plak v0.4.105", shell_output("#{bin}/plak version")
+    assert_match "plak v0.4.106", shell_output("#{bin}/plak version")
   end
 end
